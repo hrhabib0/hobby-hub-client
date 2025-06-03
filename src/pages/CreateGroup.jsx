@@ -1,6 +1,9 @@
-import React from 'react';
+import React, { use } from 'react';
+import { AuthContext } from '../context/AuthContext';
 
 const CreateGroup = () => {
+    const {user}=use(AuthContext)
+    console.log(user)
     return (
         <div className='my-10'>
             <h1 className='text-xl md:text-2xl text-green-600 text-center font-bold my-5'>Create your own group</h1>
@@ -48,11 +51,11 @@ const CreateGroup = () => {
                         </div>
                         <div>
                             <label className="label">User Name</label>
-                            <input type="text" className="input w-full" placeholder="Enter Your Group Name" />
+                            <input type="text" className="input w-full" value={user.displayName} readOnly placeholder="Enter Your Group Name" />
                         </div>
                         <div>
                             <label className="label">User Email</label>
-                            <input type="text" className="input w-full" placeholder="Enter Your Group Name" />
+                            <input type="text" className="input w-full" value={user.email} readOnly placeholder="Enter Your Group Name" />
                         </div>
                     </div>
                     <input type="submit" className='btn btn-soft btn-primary w-full' value="Create" />

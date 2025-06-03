@@ -16,10 +16,12 @@ import AuthProvider from './context/AuthProvider.jsx';
 import SignIn from './pages/SignIn.jsx';
 import SignUp from './pages/SignUp.jsx';
 import PrivateRoutes from './routes/PrivateRoutes.jsx';
+import Error from './pages/Error.jsx';
 const router = createBrowserRouter([
   {
     path: "/",
     Component: Root,
+    errorElement: <Error></Error>,
     children: [
       {
         index: true, Component: Home,
