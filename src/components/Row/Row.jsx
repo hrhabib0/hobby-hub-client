@@ -29,7 +29,7 @@ const Row = ({ group, index }) => {
             <td>{group.category}</td>
             <td>{group.date}</td>
             <th>
-                <Link to={'/group-details'}>
+                <Link to={`/group/${group._id}`}>
                     <button className="btn btn-ghost btn-xs">details</button>
                 </Link>
             </th>
