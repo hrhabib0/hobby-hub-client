@@ -7,14 +7,14 @@ import Swal from 'sweetalert2';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const SignIn = () => {
-    const { signInUser, googleSignIn } = use(AuthContext);
+    const { signInUser, googleSignIn, loading } = use(AuthContext);
     const [showPassword, setShowPassword] = useState(false)
 
     const navigate = useNavigate()
     const location = useLocation()
     // console.log(location)
     const handleLogin = (e) => {
-        event.preventDefault();
+        e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
 
@@ -30,7 +30,12 @@ const SignIn = () => {
                     icon: 'success',
                     confirmButtonText: 'Ok'
                 })
-                navigate(location?.state || '/')
+                if (loading) {
+                    return <span className="loading loading-infinity loading-xl"></span>
+                } else {
+                    navigate(location?.state || '/')
+                }
+
 
             }).catch(error => {
                 // console.log(error)
