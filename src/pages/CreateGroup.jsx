@@ -5,6 +5,27 @@ import { Fade } from 'react-awesome-reveal';
 const CreateGroup = () => {
     const { user } = use(AuthContext)
     console.log(user)
+    const handleCreateGroup = e =>{
+        e.preventDefault();
+        const form =e.target;
+        const formData = new FormData(form);
+        const newGroup = Object.fromEntries(formData.entries());
+        console.log('new group is: ', newGroup)
+
+
+        // send group data to database
+        fetch('http://localhost:3000/groups',{
+            method: 'POST',
+            headers: {
+                'Content-Type':'application/json',
+            },
+            body: JSON.stringify(newGroup),
+        })
+        .then(res=>res.json())
+        .then(data=>{
+            console.log('data after create group', data);
+        })
+    }
     return (
         // <div className='my-10'>
         //     <h1 className='text-xl md:text-2xl text-green-600 text-center font-bold my-5'>Create your own group</h1>
@@ -67,7 +88,7 @@ const CreateGroup = () => {
             <div className='my-10'>
                 <h1 className='text-xl md:text-2xl text-green-600 text-center font-bold my-5'>Create your own group</h1>
                 <div className=''>
-                    <form className="fieldset bg-base-200 border-base-300 rounded-box border p-6">
+                    <form onSubmit={handleCreateGroup} className="fieldset bg-base-200 border-base-300 rounded-box border p-6">
 
                         <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
                             <div>
@@ -90,23 +111,23 @@ const CreateGroup = () => {
                             </div>
                             <div>
                                 <label className="label">Description</label>
-                                <input type="text" className="input w-full" name='description' placeholder="Enter Your Group Name" />
+                                <input type="text" className="input w-full" name='description' placeholder="Drescribes your group" />
                             </div>
                             <div>
                                 <label className="label">Meeting Location</label>
-                                <input type="text" className="input w-full" name='location' placeholder="Enter Your Group Name" />
+                                <input type="text" className="input w-full" name='location' placeholder="Enter Location or online meeting link" />
                             </div>
                             <div>
                                 <label className="label">Max members</label>
-                                <input type="text" className="input w-full" name='members' placeholder="Enter Your Group Name" />
+                                <input type="text" className="input w-full" name='members' placeholder="Max Members?" />
                             </div>
                             <div>
                                 <label className="label">Start Date</label>
-                                <input type="text" className="input w-full" name='date' placeholder="Enter Your Group Name" />
+                                <input type="date" className="input w-full" name='date' placeholder="Enter Starting Date" />
                             </div>
                             <div>
                                 <label className="label">Image URL</label>
-                                <input type="url" className="input w-full" name='image' placeholder="Enter Your Group Name" />
+                                <input type="url" className="input w-full" name='image' placeholder="Image URL" />
                             </div>
                             <div>
                                 <label className="label">User Name</label>

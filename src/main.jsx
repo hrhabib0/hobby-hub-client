@@ -28,6 +28,7 @@ const router = createBrowserRouter([
       },
       {
         path: 'all-groups',
+        loader: ()=>fetch('http://localhost:3000/groups'),
         Component: AllGroups,
       },
       {
