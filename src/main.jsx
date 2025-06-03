@@ -12,6 +12,10 @@ import Home from './pages/Home.jsx';
 import CreateGroup from './pages/CreateGroup.jsx';
 import MyGroup from './pages/MyGroup.jsx';
 import AllGroups from './pages/AllGroups.jsx';
+import AuthProvider from './context/AuthProvider.jsx';
+import SignIn from './pages/SignIn.jsx';
+import SignUp from './pages/SignUp.jsx';
+import PrivateRoutes from './routes/PrivateRoutes.jsx';
 const router = createBrowserRouter([
   {
     path: "/",
@@ -26,11 +30,19 @@ const router = createBrowserRouter([
       },
       {
         path: 'create-group',
-        Component: CreateGroup,
+        element: <PrivateRoutes><CreateGroup></CreateGroup></PrivateRoutes>
       },
       {
         path: 'my-group',
-        Component: MyGroup,
+        element: <PrivateRoutes><MyGroup></MyGroup></PrivateRoutes>
+      },
+      {
+        path: 'sign-in',
+        Component: SignIn,
+      },
+      {
+        path: 'sign-up',
+        Component: SignUp,
       }
     ]
   },
@@ -38,6 +50,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router}></RouterProvider>
+    <AuthProvider>
+      <RouterProvider router={router}></RouterProvider>
+    </AuthProvider>
   </StrictMode>,
 )

@@ -1,8 +1,30 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
+import { AuthContext } from '../../context/AuthContext';
+import Swal from 'sweetalert2';
 
 const Navbar = () => {
 
+    const { user, signOutUser } = use(AuthContext)
+    const handleSignOut = () => {
+        signOutUser()
+            .then(() => {
+                Swal.fire({
+                    title: 'Success!',
+                    text: "logOut successfully!",
+                    icon: 'success',
+                    confirmButtonText: 'Ok'
+                })
+            }).catch(error => {
+                // console.log(error)
+                Swal.fire({
+                    title: 'error!',
+                    text: error.message || "something went wrong",
+                    icon: 'error',
+                    confirmButtonText: 'Ok'
+                })
+            })
+    }
     const menuLinks =
         <>
             <li><NavLink to={'/'} className={({ isActive }) => isActive ? 'text-white bg-red-600' : ''}>Home</NavLink></li>
@@ -37,14 +59,16 @@ const Navbar = () => {
             </div>
             <div className="navbar-end">
 
-                {/* <>
+                {
+                user?
+                    <>
                             <div className='flex items-center gap-4'>
                                 <img className='w-12 h-12 rounded-full cursor-pointer' src={user.photoURL} alt="" title={user.displayName} />
-                                <a className='btn btn-soft btn-primary'> Log Out </a>
+                                <a className='btn btn-soft btn-primary' onClick={handleSignOut}> Log Out </a>
                             </div>
-                        </> */}
+                        </>  :
 
-                <Link to={'/login'} className="btn btn-soft btn-primary">Log In</Link>
+                <Link to={'/sign-in'} className="btn btn-soft btn-primary">Log In</Link>}
 
             </div>
         </div>
