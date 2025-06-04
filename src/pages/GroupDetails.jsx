@@ -6,7 +6,7 @@ const GroupDetails = () => {
     const { _id, groupName, category, description, location, members, date, image, name, email } = groupData;
     const currentDate = new Date();
     const groupStartDate = new Date(date);
-    const isActive = currentDate<=groupStartDate;
+    const isActive = currentDate <= groupStartDate;
     // console.log(groupData)
     return (
         <div className="card bg-base-100 shadow-sm">
@@ -21,15 +21,15 @@ const GroupDetails = () => {
                 <p>{description}</p>
                 <p><span className='font-bold'>Category:</span> {category}</p>
                 <p><span className='font-bold'>Meeting Location:</span> {location}</p>
-                <p><span className='font-bold'>Max-Members:</span>{members}</p>
+                <p><span className='font-bold'>Max-Members:</span> {members}</p>
                 <p><span className='font-bold'>Start-Date:</span> {date}</p>
                 <p><span className='font-bold'>Admin:</span> {name}</p>
                 <p><span className='font-bold'>Contact-email:</span> {email}</p>
                 <div className="card-actions">
                     {
-                        (isActive)?(
-                        <button className="btn btn-primary">Join Group</button>
-                        ):(
+                        (isActive) ? (
+                            <button className="btn btn-primary">Join Group</button>
+                        ) : (
                             <p className='text-red-500 font-semibold mt-5'>This group is no longer active</p>
                         )
                     }

@@ -36,7 +36,7 @@ const router = createBrowserRouter([
       {
         path: 'group/:id',
         loader: ({params})=>fetch(`https://hobby-hub-server-beige-tau.vercel.app/groups/${params.id}`),
-        Component: GroupDetails,
+        element: <PrivateRoutes><GroupDetails></GroupDetails></PrivateRoutes>
       },
       {
         path: 'create-group',
