@@ -1,12 +1,30 @@
-# React + Vite
+# 🎨 HobbyHub - Discover & Create Hobby Groups
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**HobbyHub** is a web platform that allows users to discover, explore, and create local hobby-based groups. Users can join groups, view upcoming activities, and connect with others who share their interests.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## Expanding the ESLint configuration
+- 🔍 Browse featured hobby groups
+- 📝 Create new groups with details like category, location, member limit, etc.
+- 🔒 User Authentication (with Firebase)
+- 📅 Group meeting scheduling with start date
+- ❌ Prevent joining expired groups
+- 🌗 Light/Dark theme toggle with persistence
+- 📸 Upload group images via URL
+- 🧩 Categories like Drawing, Reading, Gaming, Cooking, etc.
+- 💬 Testimonials from community members
+- 🎨 Beautiful UI using DaisyUI + Tailwind CSS
+- 🧩 Animations using React Awesome Reveal & Typewriter
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend**: React, Tailwind CSS, DaisyUI, Swiper Slider, Lottie
+- **Backend**: Express.js, MongoDB
+- **Authentication**: Firebase
+- **Deployment**: Vercel (Frontend), Render (Backend)
+
+---

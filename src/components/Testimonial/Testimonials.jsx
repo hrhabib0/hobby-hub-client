@@ -13,7 +13,7 @@ const Testimonials = () => {
             <h1 className='text-xl md:text-2xl lg:text-4xl font-bold text-center my-3'>Testimonials</h1>
             <Swiper
                 modules={[Navigation, Autoplay]}
-                spaceBetween={30}
+                spaceBetween={10}
                 slidesPerView={2}
                 // navigation
                 // pagination={{ clickable: true }}
