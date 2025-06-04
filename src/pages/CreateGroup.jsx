@@ -2,6 +2,7 @@ import React, { use } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { Fade } from 'react-awesome-reveal';
 import Swal from 'sweetalert2';
+import { Typewriter } from 'react-simple-typewriter';
 
 const CreateGroup = () => {
     const { user } = use(AuthContext)
@@ -96,8 +97,25 @@ const CreateGroup = () => {
         //     </div>
         // </div>
         <Fade direction='left' delay={200}>
-            <div className='my-10'>
-                <h1 className='text-xl md:text-2xl text-green-600 text-center font-bold my-5'>Create your own group</h1>
+            <div className='my-8'>
+                {/* <h1 className='text-xl md:text-2xl text-green-600 text-center font-bold my-5'>Create your own group</h1> */}
+                <h1 className='text-xl md:text-2xl text-green-600 text-center font-bold my-5'>
+                    {' '}
+                    <span>
+                        {/* Style will be inherited from the parent element */}
+                        <Typewriter
+                            words={['Create your own group']}
+                            loop={5}
+                            cursor
+                            cursorStyle='|'
+                            typeSpeed={60}
+                            deleteSpeed={40}
+                            delaySpeed={1000}
+                            // onLoopDone={handleDone}
+                            // onType={handleType}
+                        />
+                    </span>
+                </h1>
                 <div className=''>
                     <form onSubmit={handleCreateGroup} className="fieldset bg-base-200 border-base-300 rounded-box border p-6">
 
