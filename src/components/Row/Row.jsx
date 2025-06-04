@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 
 const Row = ({ group, index }) => {
-    console.log(group)
+    // console.log(group)
     return (
         <tr>
             <th>{index + 1}</th>

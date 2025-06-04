@@ -26,11 +26,11 @@ const MyGroup = () => {
             cancelButtonColor: "#d33",
             confirmButtonText: "Yes, delete it!"
         }).then((result) => {
-            console.log(result.isConfirmed)
+            // console.log(result.isConfirmed)
             if (result.isConfirmed) {
 
                 // fetch data to delete the group
-                fetch(`http://localhost:3000/groups/${id}`, {
+                fetch(`https://hobby-hub-server-beige-tau.vercel.app/groups/${id}`, {
                     method: 'DELETE',
                 })
                     .then(res => res.json())

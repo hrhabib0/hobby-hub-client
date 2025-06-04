@@ -6,18 +6,18 @@ import Swal from 'sweetalert2';
 const UpdateGroup = () => {
     // const {user}=use(AuthContext)
     const groupData = useLoaderData()
-    console.log(groupData)
+    // console.log(groupData)
     const handleUpdateGroup = e => {
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
         const updatedGroup = Object.fromEntries(formData.entries())
-        console.log('update butoon ok', updatedGroup)
+        // console.log('update butoon ok', updatedGroup)
 
 
 
         // update data
-        fetch(`http://localhost:3000/groups/${groupData._id}`, {
+        fetch(`https://hobby-hub-server-beige-tau.vercel.app/groups/${groupData._id}`, {
             method: 'PUT',
             headers: {
                 "Content-Type": "application/json",

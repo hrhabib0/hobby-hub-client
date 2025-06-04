@@ -6,7 +6,7 @@ const FeaturedGroups = () => {
     
     const [featuredGroups, setFeaturedGroups]=useState([]);
     useEffect(()=>{
-        fetch('http://localhost:3000/features-group')
+        fetch('https://hobby-hub-server-beige-tau.vercel.app/features-group')
         .then(res=>res.json())
         .then(data=>{
             setFeaturedGroups(data)

@@ -30,12 +30,12 @@ const router = createBrowserRouter([
       },
       {
         path: 'all-groups',
-        loader: ()=>fetch('http://localhost:3000/groups'),
+        loader: ()=>fetch('https://hobby-hub-server-beige-tau.vercel.app/groups'),
         Component: AllGroups,
       },
       {
         path: 'group/:id',
-        loader: ({params})=>fetch(`http://localhost:3000/groups/${params.id}`),
+        loader: ({params})=>fetch(`https://hobby-hub-server-beige-tau.vercel.app/groups/${params.id}`),
         Component: GroupDetails,
       },
       {
@@ -44,12 +44,12 @@ const router = createBrowserRouter([
       },
       {
         path: 'my-group',
-        loader: ()=>fetch('http://localhost:3000/groups'),
+        loader: ()=>fetch('https://hobby-hub-server-beige-tau.vercel.app/groups'),
         element: <PrivateRoutes><MyGroup></MyGroup></PrivateRoutes>
       },
       {
         path: 'updateGroup/:id',
-        loader: ({params})=>fetch(`http://localhost:3000/groups/${params.id}`),
+        loader: ({params})=>fetch(`https://hobby-hub-server-beige-tau.vercel.app/groups/${params.id}`),
         Component: UpdateGroup,
       },
       {

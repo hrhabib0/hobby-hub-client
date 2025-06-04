@@ -5,17 +5,17 @@ import Swal from 'sweetalert2';
 
 const CreateGroup = () => {
     const { user } = use(AuthContext)
-    console.log(user)
+    // console.log(user)
     const handleCreateGroup = e => {
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
         const newGroup = Object.fromEntries(formData.entries());
-        console.log('new group is: ', newGroup)
+        // console.log('new group is: ', newGroup)
 
 
         // send group data to database
-        fetch('http://localhost:3000/groups', {
+        fetch('https://hobby-hub-server-beige-tau.vercel.app/groups', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -34,7 +34,7 @@ const CreateGroup = () => {
                     });
                     form.reset();
                 }
-                console.log('data after create group', data);
+                // console.log('data after create group', data);
             })
     }
     return (

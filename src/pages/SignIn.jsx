@@ -55,7 +55,7 @@ const SignIn = () => {
                 alert("emain is sent")
             })
             .catch(error => {
-                console.log(error)
+                alert(error)
             })
     }
 

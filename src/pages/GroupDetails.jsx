@@ -4,7 +4,7 @@ import { useLoaderData } from 'react-router';
 const GroupDetails = () => {
     const groupData = useLoaderData()
     const { _id, groupName, category, description, location, members, date, image, name, email } = groupData;
-    console.log(groupData)
+    // console.log(groupData)
     return (
         <div className="card bg-base-100 shadow-sm">
             <figure className="px-10 pt-10">
