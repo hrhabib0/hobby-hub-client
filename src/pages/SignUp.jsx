@@ -103,7 +103,7 @@ const SignUp = () => {
                     <Link className='btn btn-soft btn-secondary p-3 w-full' onClick={handleGoogleLogIn}>Sign Up with Google</Link>
                 </div>
                 <div>
-                    <p className='text-xl'>Already have an account? <Link to={'/login'} className='text-red-500'>Sign In</Link></p>
+                    <p className='text-xl'>Already have an account? <Link to={'/sign-in'} className='text-red-500'>Sign In</Link></p>
                 </div>
             </div>
         </div>

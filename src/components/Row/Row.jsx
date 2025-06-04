@@ -23,9 +23,8 @@ const Row = ({ group, index }) => {
             </td>
             <td>
                 <span className='font-bold'>{group.groupName}</span>
-                <br />
-                <span className="badge badge-ghost badge-sm">{group.description.length > 50 ? group.description.slice(0, 50) + "..." : group.description}</span>
             </td>
+            <td>{group.description.length > 50 ? group.description.slice(0, 50) + "..." : group.description}</td>
             <td>{group.category}</td>
             <td>{group.date}</td>
             <th>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLoaderData } from 'react-router';
+import Swal from 'sweetalert2';
 
 const GroupDetails = () => {
     const groupData = useLoaderData()
@@ -7,6 +8,15 @@ const GroupDetails = () => {
     const currentDate = new Date();
     const groupStartDate = new Date(date);
     const isActive = currentDate <= groupStartDate;
+    const handleJoinGroup = () => {
+        Swal.fire({
+            position: "top-end",
+            icon: "success",
+            title: "Group Joined Successfully",
+            showConfirmButton: false,
+            timer: 1500
+        });
+    }
     // console.log(groupData)
     return (
         <div className="card bg-base-100 shadow-sm">
@@ -28,7 +38,7 @@ const GroupDetails = () => {
                 <div className="card-actions">
                     {
                         (isActive) ? (
-                            <button className="btn btn-primary">Join Group</button>
+                            <button onClick={handleJoinGroup} className="btn btn-primary">Join Group</button>
                         ) : (
                             <p className='text-red-500 font-semibold mt-5'>This group is no longer active</p>
                         )

@@ -49,7 +49,7 @@ const SignIn = () => {
     }
     const emailRef = useRef()
     const handleResetPassword = () => {
-        const email = emailRef.current.value;
+        const email = emailRef.current?.value;
         sendPasswordResetEmail(auth, email)
             .then(() => {
                 alert("emain is sent")

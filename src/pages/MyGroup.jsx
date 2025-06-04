@@ -55,6 +55,7 @@ const MyGroup = () => {
     }
     return (
             <div>
+                <h1 className='text-xl md:text-2xl lg:text-4xl font-bold text-center my-3'>My Groups</h1>
                 <div className="overflow-x-auto">
                     <table className="table">
                         {/* head */}
@@ -62,7 +63,8 @@ const MyGroup = () => {
                             <tr>
                                 <th>Group No.</th>
                                 <th>Admin Info</th>
-                                <th>Group Info</th>
+                                <th>Group Name</th>
+                                <th>Group Description</th>
                                 <th>Category</th>
                                 <th>Start Date</th>
                             </tr>
@@ -91,8 +93,9 @@ const MyGroup = () => {
                                         <td>
                                             <span className='font-bold'>{myGroup.groupName}</span>
                                             <br />
-                                            <span className="badge badge-ghost badge-sm">{myGroup.description.length > 50 ? myGroup.description.slice(0, 50) + "..." : myGroup.description}</span>
+                                            <span className="badge badge-ghost badge-sm hidden md:flex">{myGroup.description.length > 50 ? myGroup.description.slice(0, 50) + "..." : myGroup.description}</span>
                                         </td>
+                                        <td>{myGroup.description.length > 50 ? myGroup.description.slice(0, 50) + "..." : myGroup.description}</td>
                                         <td>{myGroup.category}</td>
                                         <td>{myGroup.date}</td>
                                         <th>

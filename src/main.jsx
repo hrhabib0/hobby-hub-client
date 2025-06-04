@@ -19,6 +19,8 @@ import PrivateRoutes from './routes/PrivateRoutes.jsx';
 import Error from './pages/Error.jsx';
 import GroupDetails from './pages/GroupDetails.jsx';
 import UpdateGroup from './pages/UpdateGroup.jsx';
+import TermsCondition from './pages/TermsCondition.jsx';
+import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
 const router = createBrowserRouter([
   {
     path: "/",
@@ -59,6 +61,14 @@ const router = createBrowserRouter([
       {
         path: 'sign-up',
         Component: SignUp,
+      },
+      {
+        path: 'terms&conditions',
+        Component: TermsCondition,
+      },
+      {
+        path: 'privacy-policy',
+        Component: PrivacyPolicy,
       }
     ]
   },

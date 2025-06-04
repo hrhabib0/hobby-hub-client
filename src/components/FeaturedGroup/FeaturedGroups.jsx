@@ -14,10 +14,10 @@ const FeaturedGroups = () => {
     })
     return (
         <div className='m-4 lg:m-0'>
-            features is here {featuredGroups.length}
+            <h1 className='text-xl md:text-2xl lg:text-4xl font-bold text-center my-3'>Features Group</h1>
             <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
                 {
-                    featuredGroups.map(featuredGroup=><FeaturedGroup featuredGroup={featuredGroup}></FeaturedGroup>)
+                    featuredGroups.map(featuredGroup=><FeaturedGroup key={featuredGroup._id} featuredGroup={featuredGroup}></FeaturedGroup>)
                 }
             </div>
         </div>

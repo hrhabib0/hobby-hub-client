@@ -7,7 +7,7 @@ const AllGroups = () => {
 
     return (
         <div>
-            all groups are here {groups.length}
+            <h1 className='text-xl md:text-2xl lg:text-4xl font-bold text-center my-3'>See All Groups Here</h1>
 
             <div className="overflow-x-auto">
                 <table className="table">
@@ -16,7 +16,8 @@ const AllGroups = () => {
                         <tr>
                             <th>Group No.</th>
                             <th>Admin Info</th>
-                            <th>Group Info</th>
+                            <th>Group Name</th>
+                            <th>Group Description</th>
                             <th>Category</th>
                             <th>Start Date</th>
                         </tr>
