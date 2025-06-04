@@ -1,4 +1,4 @@
-import React, { use } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../../context/AuthContext';
 import Swal from 'sweetalert2';
@@ -6,6 +6,13 @@ import Swal from 'sweetalert2';
 const Navbar = () => {
 
     const { user, signOutUser } = use(AuthContext)
+    const [theme, setTheme]=useState('light');
+    useEffect(()=>{
+        document.documentElement.setAttribute('data-theme', theme);
+    },[theme])
+    const handleToggleTheme = ()=>{
+        setTheme(prev=>(prev==='light'?'dark':'light'));
+    }
     const handleSignOut = () => {
         signOutUser()
             .then(() => {
@@ -58,17 +65,21 @@ const Navbar = () => {
                 </ul>
             </div>
             <div className="navbar-end">
+                <div className='mr-5'>
+                    <input type="checkbox" onClick={handleToggleTheme} value="synthwave" className="toggle theme-controller" />
+                </div>
 
                 {
-                user?
-                    <>
+                    user ?
+                        <>
                             <div className='flex items-center gap-4'>
                                 <img className='w-12 h-12 rounded-full cursor-pointer' src={user.photoURL} alt="" title={user.displayName} />
                                 <a className='btn btn-soft btn-primary' onClick={handleSignOut}> Log Out </a>
                             </div>
-                        </>  :
+                        </> :
 
-                <Link to={'/sign-in'} className="btn btn-soft btn-primary">Log In</Link>}
+                        <Link to={'/sign-in'} className="btn btn-soft btn-primary">Log In</Link>}
+
 
             </div>
         </div>
