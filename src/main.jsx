@@ -43,6 +43,7 @@ const router = createBrowserRouter([
       },
       {
         path: 'my-group',
+        loader: ()=>fetch('http://localhost:3000/groups'),
         element: <PrivateRoutes><MyGroup></MyGroup></PrivateRoutes>
       },
       {

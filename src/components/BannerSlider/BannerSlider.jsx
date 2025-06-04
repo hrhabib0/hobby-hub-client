@@ -57,7 +57,7 @@ const BannerSlider = () => {
                     <div className='px-10 md:px-20 max-w-1/2 space-y-3'>
                         <h1 className='text-xl md:text-3xl text-white font-bold '>Here is the groups You Create</h1>
                         <p className='text-lg md:text-xl text-white font-thin'>Make your groups and connect with the worlds and those people who thinks like you and live like you.</p>
-                        <Link to={'/all-groups'}><button className='btn btn-soft btn-secondary'>Your Group</button></Link>
+                        <Link to={'/my-group'}><button className='btn btn-soft btn-secondary'>Your Group</button></Link>
                     </div>
                 </div>
             </SwiperSlide>

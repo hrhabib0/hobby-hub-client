@@ -1,30 +1,41 @@
 import React, { use } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { Fade } from 'react-awesome-reveal';
+import Swal from 'sweetalert2';
 
 const CreateGroup = () => {
     const { user } = use(AuthContext)
     console.log(user)
-    const handleCreateGroup = e =>{
+    const handleCreateGroup = e => {
         e.preventDefault();
-        const form =e.target;
+        const form = e.target;
         const formData = new FormData(form);
         const newGroup = Object.fromEntries(formData.entries());
         console.log('new group is: ', newGroup)
 
 
         // send group data to database
-        fetch('http://localhost:3000/groups',{
+        fetch('http://localhost:3000/groups', {
             method: 'POST',
             headers: {
-                'Content-Type':'application/json',
+                'Content-Type': 'application/json',
             },
             body: JSON.stringify(newGroup),
         })
-        .then(res=>res.json())
-        .then(data=>{
-            console.log('data after create group', data);
-        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.insertedId) {
+                    Swal.fire({
+                        position: "top-end",
+                        icon: "success",
+                        title: "Group Created Successfully",
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                    form.reset();
+                }
+                console.log('data after create group', data);
+            })
     }
     return (
         // <div className='my-10'>
