@@ -54,7 +54,7 @@ const MyGroup = () => {
                                 <td>{myGroup.category}</td>
                                 <td>{myGroup.date}</td>
                                 <th>
-                                    <Link to={`/group/${myGroup._id}`}>
+                                    <Link to={`/updateGroup/${myGroup._id}`}>
                                         <button className="btn btn-ghost btn-xs">Update</button>
                                     </Link>
                                 </th>

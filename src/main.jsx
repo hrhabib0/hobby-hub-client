@@ -18,6 +18,7 @@ import SignUp from './pages/SignUp.jsx';
 import PrivateRoutes from './routes/PrivateRoutes.jsx';
 import Error from './pages/Error.jsx';
 import GroupDetails from './pages/GroupDetails.jsx';
+import UpdateGroup from './pages/UpdateGroup.jsx';
 const router = createBrowserRouter([
   {
     path: "/",
@@ -45,6 +46,11 @@ const router = createBrowserRouter([
         path: 'my-group',
         loader: ()=>fetch('http://localhost:3000/groups'),
         element: <PrivateRoutes><MyGroup></MyGroup></PrivateRoutes>
+      },
+      {
+        path: 'updateGroup/:id',
+        loader: ({params})=>fetch(`http://localhost:3000/groups/${params.id}`),
+        Component: UpdateGroup,
       },
       {
         path: 'sign-in',
