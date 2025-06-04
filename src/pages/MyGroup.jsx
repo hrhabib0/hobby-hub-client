@@ -1,76 +1,116 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import { Link, useLoaderData } from 'react-router';
 import { AuthContext } from '../context/AuthContext';
 import { MdDelete } from 'react-icons/md';
+import Swal from 'sweetalert2';
 
 const MyGroup = () => {
     const { user } = use(AuthContext)
-    console.log(user.email)
+    // console.log(user.email)
     const groups = useLoaderData();
-    const myGroups = groups.filter(group => group.email === user.email)
-    console.log(myGroups)
-   
+    const initialMyGroups = groups.filter(group => group.email === user.email);
+    // console.log(initialMyGroups)
+    const [myGroups, setMyGroups] = useState(initialMyGroups)
+    // console.log(myGroups)
 
-    return (
-        <div>
-            <div className="overflow-x-auto">
-                <table className="table">
-                    {/* head */}
-                    <thead>
-                        <tr>
-                            <th>Group No.</th>
-                            <th>Admin Info</th>
-                            <th>Group Info</th>
-                            <th>Category</th>
-                            <th>Start Date</th>
-                        </tr>
-                    </thead>
-                    <tbody>
 
-                        {
-                            myGroups.map((myGroup, index) =>
-                            <tr key={myGroup._id}>
-                                <th>{index + 1}</th>
-                                <td>
-                                    <div className="flex items-center gap-3">
-                                        <div className="avatar">
-                                            <div className="mask mask-squircle h-12 w-12">
-                                                <img
-                                                    src={myGroup.image}
-                                                    alt="Avatar Tailwind CSS Component" />
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <div className="font-bold">{myGroup.name}</div>
-                                            <div className="text-sm opacity-50">{myGroup.email}</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    <span className='font-bold'>{myGroup.groupName}</span>
-                                    <br />
-                                    <span className="badge badge-ghost badge-sm">{myGroup.description.length > 50 ? myGroup.description.slice(0, 50) + "..." : myGroup.description}</span>
-                                </td>
-                                <td>{myGroup.category}</td>
-                                <td>{myGroup.date}</td>
-                                <th>
-                                    <Link to={`/updateGroup/${myGroup._id}`}>
-                                        <button className="btn btn-ghost btn-xs">Update</button>
-                                    </Link>
-                                </th>
-                                <th>
-                                    <Link to={`/group/${myGroup._id}`}>
-                                        <button className="btn btn-ghost btn-xs"><MdDelete size={25}></MdDelete></button>
-                                    </Link>
-                                </th>
-                            </tr>)
+    // Group delete handler
+    const handleDeleteGroup = (id) => {
+        // console.log('delet butn ok', id)
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            console.log(result.isConfirmed)
+            if (result.isConfirmed) {
+
+                // fetch data to delete the group
+                fetch(`http://localhost:3000/groups/${id}`, {
+                    method: 'DELETE',
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.deletedCount) {
+                            Swal.fire({
+                                position: "top-end",
+                                icon: "success",
+                                title: "Group Deleted Successfully",
+                                showConfirmButton: false,
+                                timer: 1500
+                            });
+                            const remainingGroups = myGroups.filter(myGroup => myGroup._id !== id);
+                            setMyGroups(remainingGroups)
                         }
+                        // console.log("after delete", data)
+                    })
 
-                    </tbody>
-                </table>
+            }
+        });
+
+    }
+    return (
+            <div>
+                <div className="overflow-x-auto">
+                    <table className="table">
+                        {/* head */}
+                        <thead>
+                            <tr>
+                                <th>Group No.</th>
+                                <th>Admin Info</th>
+                                <th>Group Info</th>
+                                <th>Category</th>
+                                <th>Start Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            {
+                                myGroups.map((myGroup, index) =>
+                                    <tr key={myGroup._id}>
+                                        <th>{index + 1}</th>
+                                        <td>
+                                            <div className="flex items-center gap-3">
+                                                <div className="avatar">
+                                                    <div className="mask mask-squircle h-12 w-12">
+                                                        <img
+                                                            src={myGroup.image}
+                                                            alt="Avatar Tailwind CSS Component" />
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <div className="font-bold">{myGroup.name}</div>
+                                                    <div className="text-sm opacity-50">{myGroup.email}</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span className='font-bold'>{myGroup.groupName}</span>
+                                            <br />
+                                            <span className="badge badge-ghost badge-sm">{myGroup.description.length > 50 ? myGroup.description.slice(0, 50) + "..." : myGroup.description}</span>
+                                        </td>
+                                        <td>{myGroup.category}</td>
+                                        <td>{myGroup.date}</td>
+                                        <th>
+                                            <Link to={`/updateGroup/${myGroup._id}`}>
+                                                <button className="btn btn-ghost btn-xs">Update</button>
+                                            </Link>
+                                        </th>
+                                        <th>
+                                            <button onClick={() => handleDeleteGroup(myGroup._id)} className="btn btn-ghost btn-xs"><MdDelete size={25}></MdDelete></button>
+                                        </th>
+                                    </tr>)
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
             </div>
-        </div>
-    );
-};
+        );
+    };
 
-export default MyGroup;
+    export default MyGroup;
