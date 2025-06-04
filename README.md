@@ -22,9 +22,9 @@
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React, Tailwind CSS, DaisyUI, Swiper Slider, Lottie
+- **Frontend**: React, Tailwind CSS, DaisyUI, Swiper Slider, React-Simple-Typewriter, React-Awesome-Reveal
 - **Backend**: Express.js, MongoDB
 - **Authentication**: Firebase
-- **Deployment**: Vercel (Frontend), Render (Backend)
+- **Deployment**: Firebase (frontend), Vercel (Backend)
 
 ---
